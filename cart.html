@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="selling of quality shades and allowing digital services worldwide">
+   <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DamiShades | Buy your quality shades</title>
+    <link rel="icon" href="owen dp copy.png">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="dami/VID-20251105-WA0068.mp4" type="video/mp4">
+    </video>
+    <div class="hero">
+   
+        <div class="cart-container">
+            <h1>Shopping Cart</h1>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h2>Total: $<span id="cart-total">0.00</span></h2>
+            </div>
+            <div class="cart-actions">
+                <button id="clear-cart-btn">Clear Cart</button>
+                <a href="checkout.html" id="checkout-btn" class="checkout-btn">Proceed to Checkout</a>
+            </div>
+        </div>
+        
+           
+        </div>
+    </div>
+</footer>
+
+    </div>
+    <script src="main.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+                cartTotalElement.textContent = '0.00';
+                return;
+            }
+
+            cart.cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                const variantInfo = (item.selectedSize && item.selectedColor) ?
+                    `<p>Size: ${item.selectedSize}, Color: ${item.selectedColor}</p>` : '';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px;">
+                    <div>
+                        <h3>${item.name}</h3>
+                        ${variantInfo}
+                        <p>Price: $${item.price.toFixed(2)}</p>
+                        <p>Quantity: <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity('${item.variantKey}', this.value)"></p>
+                        <button onclick="removeItem('${item.variantKey}')">Remove</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+
+            cartTotalElement.textContent = cart.getTotal().toFixed(2);
+        }
+
+        function updateQuantity(variantKey, quantity) {
+            cart.updateQuantity(variantKey, parseInt(quantity));
+            renderCart();
+        }
+
+        function removeItem(variantKey) {
+            cart.removeItem(variantKey);
+            renderCart();
+        }
+
+        document.getElementById('clear-cart-btn').addEventListener('click', () => {
+            cart.clearCart();
+            renderCart();
+        });
+
+        // Render cart on page load
+        renderCart();
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>

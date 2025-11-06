@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Checkout - DamiShades">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | DamiShades</title>
+    <link rel="icon" href="owen dp copy.png">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-progress {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+        }
+        .progress-step.active .step-circle {
+            background-color: #007bff;
+            color: white;
+        }
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-text {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .progress-step.active .step-text {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .order-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        .checkout-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 20px;
+        }
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        .form-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 18px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        .form-group input.error {
+            border-color: #dc3545;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+        }
+        .checkout-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        .checkout-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+        .checkout-item img {
+            margin-right: 15px;
+        }
+        .checkout-item h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+        .checkout-item p {
+            margin: 2px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .order-total {
+            border-top: 2px solid #dee2e6;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        .order-total p {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+        .order-total h3 {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0 0 0;
+            font-size: 20px;
+            color: #007bff;
+        }
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="dami/VID-20251105-WA0068.mp4" type="video/mp4">
+    </video>
+    <div class="hero">
+        <div class="checkout-container">
+            <!-- Progress Indicator -->
+            <div class="checkout-progress">
+                <div class="progress-step active">
+                    <div class="step-circle">1</div>
+                    <div class="step-text">Cart</div>
+                </div>
+                <div class="progress-step active">
+                    <div class="step-circle">2</div>
+                    <div class="step-text">Checkout</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-text">Confirmation</div>
+                </div>
+            </div>
+
+            <h1>Secure Checkout</h1>
+
+            <div class="checkout-content">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="checkout-items"></div>
+                    <div class="order-total">
+                        <p>Subtotal: $<span id="checkout-subtotal">0.00</span></p>
+                        <p>Shipping: $<span id="checkout-shipping">5.99</span></p>
+                        <p>Tax: $<span id="checkout-tax">0.00</span></p>
+                        <h3>Total: $<span id="checkout-total">0.00</span></h3>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <!-- Shipping Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-shipping-fast"></i> Shipping Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <input type="text" id="first-name" placeholder="John" required>
+                                    <div class="error-message" id="first-name-error">First name is required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <input type="text" id="last-name" placeholder="Doe" required>
+                                    <div class="error-message" id="last-name-error">Last name is required</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" placeholder="john.doe@example.com" required>
+                                <div class="error-message" id="email-error">Please enter a valid email address</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="(555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" placeholder="123 Main Street" required>
+                                <div class="error-message" id="address-error">Street address is required</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" placeholder="New York" required>
+                                    <div class="error-message" id="city-error">City is required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip">ZIP Code *</label>
+                                    <input type="text" id="zip" placeholder="10001" required>
+                                    <div class="error-message" id="zip-error">ZIP code is required</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <select id="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                </select>
+                                <div class="error-message" id="country-error">Please select a country</div>
+                            </div>
+                        </div>
+
+                        <!-- Billing Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-credit-card"></i> Billing Information</h3>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="same-as-shipping"> Same as shipping address
+                                </label>
+                            </div>
+                            <div id="billing-fields" style="display: none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="billing-first-name">First Name *</label>
+                                        <input type="text" id="billing-first-name" placeholder="John">
+                                        <div class="error-message" id="billing-first-name-error">First name is required</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="billing-last-name">Last Name *</label>
+                                        <input type="text" id="billing-last-name" placeholder="Doe">
+                                        <div class="error-message" id="billing-last-name-error">Last name is required</div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="billing-address">Street Address *</label>
+                                    <input type="text" id="billing-address" placeholder="123 Main Street">
+                                    <div class="error-message" id="billing-address-error">Street address is required</div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="billing-city">City *</label>
+                                        <input type="text" id="billing-city" placeholder="New York">
+                                        <div class="error-message" id="billing-city-error">City is required</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="billing-zip">ZIP Code *</label>
+                                        <input type="text" id="billing-zip" placeholder="10001">
+                                        <div class="error-message" id="billing-zip-error">ZIP code is required</div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="billing-country">Country *</label>
+                                    <select id="billing-country">
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="UK">United Kingdom</option>
+                                    </select>
+                                    <div class="error-message" id="billing-country-error">Please select a country</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-lock"></i> Payment Information</h3>
+                            <div class="form-group">
+                                <label for="card-number">Card Number *</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                <div class="error-message" id="card-number-error">Please enter a valid card number</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Expiry Date *</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                    <div class="error-message" id="expiry-error">Please enter a valid expiry date (MM/YY)</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                    <div class="error-message" id="cvv-error">CVV is required</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-name">Name on Card *</label>
+                                <input type="text" id="card-name" placeholder="John Doe" required>
+                                <div class="error-message" id="card-name-error">Name on card is required</div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="checkout-btn" id="submit-btn">
+                            <i class="fas fa-lock"></i> Complete Secure Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Load cart items into checkout
+        function loadCheckoutItems() {
+            const checkoutItems = document.getElementById('checkout-items');
+            const subtotalElement = document.getElementById('checkout-subtotal');
+            const totalElement = document.getElementById('checkout-total');
+            const taxElement = document.getElementById('checkout-tax');
+
+            checkoutItems.innerHTML = '';
+            let subtotal = 0;
+
+            if (cart.cart.length === 0) {
+                checkoutItems.innerHTML = '<p>Your cart is empty.</p>';
+                subtotalElement.textContent = '0.00';
+                totalElement.textContent = '0.00';
+                taxElement.textContent = '0.00';
+                return;
+            }
+
+            cart.cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'checkout-item';
+                const variantInfo = (item.selectedSize && item.selectedColor) ?
+                    `<p>Size: ${item.selectedSize}, Color: ${item.selectedColor}</p>` : '';
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px;">
+                    <div>
+                        <h4>${item.name}</h4>
+                        ${variantInfo}
+                        <p>Quantity: ${item.quantity}</p>
+                        <p>Price: $${itemTotal.toFixed(2)}</p>
+                    </div>
+                `;
+                checkoutItems.appendChild(itemElement);
+            });
+
+            const shipping = 5.99;
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + shipping + tax;
+
+            subtotalElement.textContent = subtotal.toFixed(2);
+            taxElement.textContent = tax.toFixed(2);
+            totalElement.textContent = total.toFixed(2);
+        }
+
+        // Handle same as shipping checkbox
+        document.getElementById('same-as-shipping').addEventListener('change', function() {
+            const billingFields = document.getElementById('billing-fields');
+            if (this.checked) {
+                billingFields.style.display = 'none';
+                // Clear billing fields
+                document.querySelectorAll('#billing-fields input, #billing-fields select').forEach(field => {
+                    field.required = false;
+                    field.value = '';
+                });
+            } else {
+                billingFields.style.display = 'block';
+                // Make billing fields required
+                document.querySelectorAll('#billing-fields input:not([type="checkbox"]), #billing-fields select').forEach(field => {
+                    field.required = true;
+                });
+            }
+        });
+
+        // Input formatting
+        document.getElementById('card-number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = document.querySelectorAll('#checkout-form input[required], #checkout-form select[required]');
+
+            requiredFields.forEach(field => {
+                const errorElement = document.getElementById(field.id + '-error');
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    errorElement.style.display = 'block';
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                    errorElement.style.display = 'none';
+                }
+            });
+
+            // Email validation
+            const emailField = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailField.value && !emailRegex.test(emailField.value)) {
+                emailField.classList.add('error');
+                document.getElementById('email-error').style.display = 'block';
+                isValid = false;
+            }
+
+            // Card number validation (basic)
+            const cardField = document.getElementById('card-number');
+            if (cardField.value && cardField.value.replace(/\s/g, '').length < 13) {
+                cardField.classList.add('error');
+                document.getElementById('card-number-error').style.display = 'block';
+                isValid = false;
+            }
+
+            // Expiry validation
+            const expiryField = document.getElementById('expiry');
+            const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            if (expiryField.value && !expiryRegex.test(expiryField.value)) {
+                expiryField.classList.add('error');
+                document.getElementById('expiry-error').style.display = 'block';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Handle form submission
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            // Simulate payment processing
+            setTimeout(() => {
+                alert('Order placed successfully! (This is a demo)');
+                cart.clearCart();
+                window.location.href = 'index2.html'; // Redirect to home
+            }, 2000);
+        });
+
+        // Load checkout on page load
+        loadCheckoutItems();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

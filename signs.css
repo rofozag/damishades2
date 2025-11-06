@@ -1,0 +1,132 @@
+html{
+    background-color:  rgba(50, 49, 49, 0.537);
+    color: whitesmoke;
+    font-size: 0.5rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+   padding: 10%;
+
+}
+ h4 {
+    text-align: center;
+    padding-bottom: 10%;
+    border-radius: 25%;
+    border-color: aquamarine;
+ }
+ h1{
+    text-align: center;
+    font-size: 25px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+ }
+ h2{
+    text-align: center;
+    font-size: 15px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+ }
+ input{
+    color: rgb(213, 209, 209);
+    background-color: rgba(50, 49, 49, 0.537);
+    margin: 15px;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    background-color: #333;
+    color: #fff;
+    outline: none;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 15px auto;
+
+ }
+ input::placeholder{
+    color:#fff;
+ }
+ .signs{
+    cursor: pointer;
+    background-color: var(--primary-color, #8b7355);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 20px auto;
+ }
+ .signs:hover {
+    background-color: var(--accent-color, #c9985e);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+ }
+ p{
+    text-align: center;
+    font-size: 2rem;
+
+ }
+ a{
+    color: white;
+    text-decoration: none;
+ }
+
+/* Auth message styles */
+#auth-message {
+    display: none;
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#auth-message.success {
+    background-color: #27ae60;
+    color: white;
+    border: 1px solid #229954;
+}
+
+#auth-message.error {
+    background-color: #e74c3c;
+    color: white;
+    border: 1px solid #c0392b;
+}
+
+#auth-message.info {
+    background-color: #3498db;
+    color: white;
+    border: 1px solid #2980b9;
+}
+
+/* Form styles */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    html {
+        padding: 5%;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 12px;
+    }
+
+    input, .signs {
+        max-width: 250px;
+    }
+
+    p {
+        font-size: 1.5rem;
+    }
+}

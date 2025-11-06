@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DamiShades | Buy your quality shades</title>
+    <link rel="icon" href="owen dp copy.png">
+    <link rel="stylesheet" href="signs.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+ <video autoplay muted loop playsinline id="bg-video">
+        <source src="dami/VID-20251105-WA0068.mp4" type="video/mp4">
+    </video>   
+
+    <h1>WELCOME TO DAMISHADES</h1>
+    <h2>Where digital worlds meets sunglasses and shades</h2>
+    <hr>
+    <form id="signup-form">
+        <h4>
+            <input type="email" placeholder="john@example.com" name="email" id="mail" required><br>
+            <input type="text" placeholder="john" name="username" id="username" required><br>
+            <input type="tel" placeholder="+000 123 456 7890" name="phonenumber" id="number"><br>
+            <input type="password" placeholder="******" name="password" id="password" required minlength="6"><br>
+            <button type="submit" class="signs">Sign-Up</button>
+        </h4>
+    </form>
+    <p>already have an account? <a href="logs.html">login here</a></p>
+    <div id="auth-message"></div>
+    <script src="signs.js"></script>
+    <script src="validation.js"></script>
+</body>
+</html>

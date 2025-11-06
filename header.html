@@ -1,0 +1,47 @@
+<head>
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <style>
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            color: #4b3a2f;
+            padding: 10px 20px;
+        }
+
+        .logo img{
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+               <img src="dami/IMG-20251105-WA0057.jpg" alt="DamiShades Logo">
+                <span>DAMISHADES</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index2.html" class="nav-link">HOME</a></li>
+                <li><a href="products.html" class="nav-link">PRODUCTS</a></li>
+                <li><a href="cart.html" class="nav-link">CART <span id="cart-count">(0)</span></a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+                <li><a href="profile.html" class="nav-link" id="profile-link" style="display: none;">PROFILE</a></li>
+
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+</header>

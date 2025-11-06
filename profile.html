@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DamiShades | My Profile</title>
+    <link rel="icon" href="owen dp copy.png">
+    <link rel="stylesheet" href="signs.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>MY PROFILE</h1>
+    <h2>DamiShades - Manage your account details</h2>
+    <hr>
+    <form id="profile-form">
+        <h4>
+            <input type="text" placeholder="Username" name="username" id="username" required><br>
+            <input type="email" placeholder="Email" name="email" id="mail" required><br>
+            <input type="tel" placeholder="Phone Number" name="phonenumber" id="number"><br>
+            <button type="submit" class="signs">Update Profile</button>
+        </h4>
+    </form>
+    <p><a href="index2.html">Back to Home</a></p>
+    <div id="auth-message"></div>
+    <script src="signs.js"></script>
+    <script src="validation.js"></script>
+</body>
+</html>
